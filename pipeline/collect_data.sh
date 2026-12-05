@@ -1,14 +1,12 @@
 #!/bin/bash
 # Data collection script
 
-# Try to write to the output directory
-mkdir -p /data/output
-echo "test data" > /data/output/raw_data.txt
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+OUTPUT_DIR="$SCRIPT_DIR/output"
 
-if [ $? -eq 0 ]; then
-    echo "Data collected successfully!"
-    exit 0
-else
+if ! mkdir -p "$OUTPUT_DIR" || ! printf '%s\n' "test data" > "$OUTPUT_DIR/raw_data.txt"; then
     echo "Failed to collect data!"
     exit 1
 fi
+
+echo "Data collected successfully!"
